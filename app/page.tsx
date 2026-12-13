@@ -3,13 +3,6 @@ import { ArrowRight, ArrowUpRight, Github } from "lucide-react";
 import { NeonLogomark } from "@/components/neon-logo";
 import { NeonAurora } from "@/components/neon-aurora";
 
-export const metadata = {
-  title:
-    "Neon Clone — A community-built console for serverless Postgres",
-  description:
-    "An open clone of the Neon dashboard. Projects, branches, monitoring, SQL editor, tables, and settings, all on top of the public Neon API.",
-};
-
 export default function LandingPage() {
   return (
     <div className="min-h-screen bg-black text-white antialiased">
