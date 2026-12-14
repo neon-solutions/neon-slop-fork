@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import "@fontsource-variable/inter";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -15,28 +16,32 @@ const image = {
   alt: "Neon Slop Fork: The Neon console rebuilt on the public API, with a green and blue branch icon.",
 };
 
-export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.VERCEL_PROJECT_PRODUCTION_URL
-      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : process.env.BETTER_AUTH_URL ?? "http://localhost:3030",
-  ),
-  title,
-  description,
-  openGraph: {
-    type: "website",
-    url: "/",
+export async function generateMetadata(): Promise<Metadata> {
+  const domain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  // Self-hosted builds can receive their public origin only at server startup.
+  if (!domain) await connection();
+
+  return {
+    metadataBase: domain
+      ? new URL(`https://${domain}`)
+      : new URL("/", process.env.BETTER_AUTH_URL ?? "http://localhost:3030"),
     title,
     description,
-    images: [image],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: [image],
-  },
-};
+    openGraph: {
+      type: "website",
+      url: "./",
+      title,
+      description,
+      images: [image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [image],
+    },
+  };
+}
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
