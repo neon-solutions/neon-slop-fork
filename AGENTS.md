@@ -3,7 +3,7 @@
 This repo's Neon project is maintained through `neon.ts`, `.neon`, and the `neon` CLI — not the console.
 
 - `.neon` is gitignored. After a clone: `neon link --project-id bitter-dawn-83086481`, then `neon checkout` a dev branch (see CONTRIBUTING.md).
-- Use a Neon CLI profile with access to `neon-slop-fork-control` (Postgres 18, Realtime enabled). This project hosts the control database in a separate org from the tenant projects.
+- `neon-slop-fork-control` (Postgres 18, Realtime enabled) hosts the control database in a separate org from the tenant projects. Before linking, select a CLI profile with control access (`export NEON_PROFILE="<profile-name>"`).
 - Keep `NEON_ORG_ID`, `NEON_ORG_NAME` and the dedicated `NEON_API_KEY` pointed at the tenant org. If the tenant key is exported, run `unset NEON_API_KEY` before using the CLI for the control project.
 - Change Neon services in `neon.ts`. The `neon` CLI loads it; it is not an app dependency. Run `neon config plan` before `neon config apply`. Do not apply if the plan is unexpected.
 - `neon checkout` / `neon env pull` write `DATABASE_URL`, `NEON_REALTIME_URL` and `NEON_REALTIME_SECRET` to `.env.local`. The app also reads `META_DATABASE_URL`, `NEXT_PUBLIC_NEON_REALTIME_URL`, `NEON_API_KEY`, `BETTER_AUTH_SECRET`, and `BETTER_AUTH_URL`, which the CLI does not produce. Keep the `META_DATABASE_URL=$DATABASE_URL_UNPOOLED` and `NEXT_PUBLIC_NEON_REALTIME_URL=$NEON_REALTIME_URL` references in `.env.local`: Next.js only expands `$VAR` within one file.

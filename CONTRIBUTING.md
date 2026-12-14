@@ -1,8 +1,8 @@
 # Contributing
 
-Use a Neon CLI profile with access to the control project, which hosts the
-app's metadata and Realtime. If you've exported the tenant org's API key,
-run `unset NEON_API_KEY` before these commands so the CLI uses your profile.
+The control project hosts the app's metadata and Realtime. If you've exported
+the tenant org's API key, run `unset NEON_API_KEY`. To select a CLI profile
+other than `DEFAULT` for the control project, run `export NEON_PROFILE="<profile-name>"`.
 
 ```bash
 bun install
