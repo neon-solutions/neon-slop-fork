@@ -30,7 +30,7 @@ function LandingHeader() {
         </Link>
         <div className="ml-auto flex items-center gap-2">
           <a
-            href="https://github.com/andrelandgraf/neon-slop-fork"
+            href="https://github.com/neon-solutions/neon-slop-fork"
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub repository"
@@ -225,7 +225,7 @@ function WhyStory() {
             Open the console <ArrowRight className="h-4 w-4" />
           </Link>
           <a
-            href="https://github.com/andrelandgraf/neon-slop-fork"
+            href="https://github.com/neon-solutions/neon-slop-fork"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10"
@@ -256,7 +256,7 @@ function Footer() {
             Console
           </Link>
           <a
-            href="https://github.com/andrelandgraf/neon-slop-fork"
+            href="https://github.com/neon-solutions/neon-slop-fork"
             target="_blank"
             rel="noreferrer"
             className="hover:text-white/80"

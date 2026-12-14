@@ -120,7 +120,7 @@ export default async function IntegrationsPage({
             nativeButton={false}
             render={
               <a
-                href="https://github.com/andrelandgraf/neon-slop-fork/issues/new?title=Integration%20suggestion"
+                href="https://github.com/neon-solutions/neon-slop-fork/issues/new?title=Integration%20suggestion"
                 target="_blank"
                 rel="noreferrer"
               />
