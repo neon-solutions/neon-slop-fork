@@ -172,7 +172,7 @@ export function NavHeading({ children }: { children: React.ReactNode }) {
   );
 }
 
-const ISSUES_URL = "https://github.com/andrelandgraf/neon-slop-fork/issues/new";
+const ISSUES_URL = "https://github.com/neon-solutions/neon-slop-fork/issues/new";
 
 function FeedbackDialog({
   open,
