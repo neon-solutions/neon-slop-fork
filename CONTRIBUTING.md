@@ -1,5 +1,9 @@
 # Contributing
 
+The control project hosts the app's metadata and Realtime. If you've exported
+the tenant org's API key, run `unset NEON_API_KEY`. To select a CLI profile
+other than `DEFAULT` for the control project, run `export NEON_PROFILE="<profile-name>"`.
+
 ```bash
 bun install
 neon link --project-id bitter-dawn-83086481
@@ -18,12 +22,13 @@ META_DATABASE_URL=$DATABASE_URL_UNPOOLED
 NEXT_PUBLIC_NEON_REALTIME_URL=$NEON_REALTIME_URL
 ```
 
-Put the rest in `.env.development.local`:
+The app manages tenant projects in a separate Neon org. Put that org's
+dedicated API key, ID and name in `.env.development.local` with the auth settings:
 
 ```bash
-NEON_API_KEY=               # org-level key for the Neon Clone org
-NEON_ORG_ID=org-nameless-thunder-12993511
-NEON_ORG_NAME="Neon Clone"
+NEON_API_KEY="<tenant-org-api-key>"
+NEON_ORG_ID="<tenant-org-id>"
+NEON_ORG_NAME="<tenant-org-name>"
 BETTER_AUTH_SECRET=         # 32+ characters
 BETTER_AUTH_URL=http://localhost:3030
 ```
